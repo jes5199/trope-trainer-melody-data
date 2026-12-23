@@ -9,93 +9,6 @@ The files are exactly as the program ships them. They are not edited, reformatte
 line endings are kept (`.gitattributes` stops git converting them). Non-XML parts of the program are not
 here: no code, binaries, encrypted text databases, audio or fonts.
 
-## Files
-
-Each release folder mirrors the original layout: `Encodings/` is
-`C:\ProgramData\Kinnor Software\Trope Trainer\Encodings\`, and `Help-TT6/` is the `Help-TT6` folder
-inside the program directory.
-
-| file | 6.0.422 bytes | 6.0.428 bytes | what it is | 6.0.428 vs 6.0.422 |
-|---|---:|---:|---|---|
-| `Encodings/tropedef.xml` | 1,779,506 | 1,779,521 | Melody definitions for Torah, Haftarah, High Holidays and the blessings: 67 `<TROPEDEF>` styles | one line differs (Sephardic - Moroccan - Casablanca, see below) |
-| `Encodings/tropedef megillot.xml` | 434,294 | 476,943 | Melody definitions for the Megillot (Esther, Eichah, Ruth / Koheles / Shir Hashirim): 11 styles | one style extended (Esther Binder - JTS with Jacobson extras, see below) |
-| `Encodings/tropedef Tehillim.xml` | 19,861 | 19,861 | Melody definition for Tehillim (Psalms): 1 style | identical |
-| `Encodings/tropenames3.xml` | 60,749 | 60,749 | Names of each trope mark in each naming tradition (Latin and Hebrew); the `ENCODING` attribute of a melody picks one of these traditions | identical |
-| `Encodings/sedrot.xml` | 233,463 | 233,760 | The reading catalogue: 95 `<READING>`s (parashot, holidays, megillot, demos) with their Torah options, aliyah verse ranges, triennial cycles, maftir and haftarah options | 3 changes: a Sephardic Vayishlach haftarah range (HOS11:7-12:14 → 12:12), a renamed Shabbat Chanukah + Rosh Chodesh haftarah, and Ha'azinu triennial Maftir options added |
-| `Encodings/custom sedrot.xml` | 36 | 129 | User-defined custom readings. The 6.0.422 file is the empty list the installer ships (dated 2016-05-05). The 6.0.428 file holds one custom reading ("schma", DEU6:4-7:1) left by whoever made that archive | differs (see left) |
-| `Encodings/training.xml` | 34,310 | 34,487 | The Tutor's lesson and flashcard index (points at lesson RTF/TXT files, which are not XML and not included) | a flashcard set renamed "... - Ashkenazim" and a "Trope Chart (Sephardi tradition)" set added |
-| `Help-TT6/uhindex.xml` | 3,239 | 3,239 | Help system keyword index (topic → help page) | identical |
-| `Help-TT6/uhtoc.xml` | 3,350 | 3,346 | Help system table of contents | two help-page file names changed (`%20` → `_`) |
-
-SHA-256:
-
-```
-07514558580a9bf511fdc64fbb9d9a5c25c6fc9b58b77f457ed3775ea606ded4  6.0.422/Encodings/custom sedrot.xml
-89d0b8197d62940b5bc8dcecda13dcb8e2a02b23631dbbce8b02279ba57fd56c  6.0.422/Encodings/sedrot.xml
-ac63efd250837a4ba922eacd57760e85019ecd81e74083ebed4cbc8317f42805  6.0.422/Encodings/training.xml
-96b7bad0432fca5c7fdd5921ed84925d0c69ed34fbdaf32dd38eb1fe1b959f20  6.0.422/Encodings/tropedef Tehillim.xml
-a40a055062e76148370aa89aa019fef972ed6ea53f0a069dfda56a50913f8d2e  6.0.422/Encodings/tropedef megillot.xml
-1952c2dd15c5dd93625022f78e6094027fe87c7b8e3b8a47b0bd71bcf3262c0b  6.0.422/Encodings/tropedef.xml
-2add39227339e5dfc6ccc21aaffcd1609be7f00bfa2a56f1804f58b6a91e21ab  6.0.422/Encodings/tropenames3.xml
-ead333a00ca0e368391dad178fdf833cbc10a3cabd177c16fd40706331a4dbad  6.0.422/Help-TT6/uhindex.xml
-6302e347b420dc039b6b0cfe3b14b43d51423bdc82e3083c63f28e7d0b58e270  6.0.422/Help-TT6/uhtoc.xml
-ad86c6ad40436a911d112d99cb58f7638c89f16972141470c9629130c18e575a  6.0.428/Encodings/custom sedrot.xml
-e530af251b44df0d865c10113de904457205a3a4623def6ff5149a69b7c73420  6.0.428/Encodings/sedrot.xml
-764540efe2e2cc5bdea8d844ceda6d939b9d8d2a80bcfc31c34e26afd1f926b6  6.0.428/Encodings/training.xml
-96b7bad0432fca5c7fdd5921ed84925d0c69ed34fbdaf32dd38eb1fe1b959f20  6.0.428/Encodings/tropedef Tehillim.xml
-d73f9d37f8d559edfe0bb7cb2b1f459c9bbff8dd83011e96d072f3e6eb337ed8  6.0.428/Encodings/tropedef megillot.xml
-29e4a96e4d7870772e7711b6b176d25e154a977069d8043b9a8599a533861e2f  6.0.428/Encodings/tropedef.xml
-2add39227339e5dfc6ccc21aaffcd1609be7f00bfa2a56f1804f58b6a91e21ab  6.0.428/Encodings/tropenames3.xml
-ead333a00ca0e368391dad178fdf833cbc10a3cabd177c16fd40706331a4dbad  6.0.428/Help-TT6/uhindex.xml
-61d1b1b4e8d021c83844db948602af1224289bae101e722949a780cd118c624d  6.0.428/Help-TT6/uhtoc.xml
-```
-
-## The original sources
-
-**The product.** TropeTrainer is a Hebrew cantillation trainer for Windows and Mac by Kinnor Software,
-Inc. It shows the Torah, Haftarah, Megillot and Psalms text with trope marks and chants it in a chosen
-melody tradition through a built-in DECtalk voice. Version 6 is a REALbasic/Xojo program. Kinnor Software
-has gone out of business and its servers are offline. TropeTrainer 6 was sold in tiers (Standard,
-Deluxe, and add-ons such as Tehillim). This repository has one copy of each build: a Standard 6.0.422 and a
-Deluxe 6.0.428.
-
-### 6.0.422: retail Standard CD
-
-- **Internet Archive item:** <https://archive.org/details/tropetrainer-6.0-standard-r423-cdr>.
-  A preserved TropeTrainer 6.0 Standard CD-R (a Toast HFS+/ISO 9660 hybrid). It holds the Windows
-  installer `TropeTrainerWinSetup.422.exe` and the Mac installer `TTMacSetup.0422.dmg`, both dated
-  2017-12-11. The item name says "r423", but the Windows program it installs reports version
-  **6.0.422.1**.
-- **Disc image:** 82,913,280 bytes, md5 `a7e7b8222f8fb260f94195abe88396a1`, sha256
-  `8cd841386474037ed07661c2161ab8d9412fb8e2a7b1d5b73df079e1eccc4296`.
-- **Installer:** `TropeTrainerWinSetup.422.exe`, 56,113,304 bytes, md5 `924cb404bdd4542ff779668ee731b4e3`,
-  sha256 `4a2dabc25e588293e1e2423a4f55a90e0246ba9e479e5d6cd88f3bf6286a4bd4`.
-- **How the files were taken:** the Windows installer was run under Wine, and the files were copied from
-  the folders it created: `C:\ProgramData\Kinnor Software\Trope Trainer\Encodings\` and
-  `C:\Program Files\Kinnor Software\TropeTrainer6\Help-TT6\`. They still carry the installer's
-  2016–2017 timestamps, so the program had not changed them.
-
-### 6.0.428: Deluxe program folder (zip)
-
-- **Internet Archive item:** <https://archive.org/details/trope-trainer-6>, file `TropeTrainer6.zip`
-  (107,822,672 bytes, md5 `3c75a296c0e010eb2b26de1c289ebdc8`, sha256
-  `2b4c6d0b019aaaf21e1ce9a04cf188a2981d20a5419de87af4c8068b5f9fbfdf`).
-  This is not an installer. It is a copy of an already-installed Deluxe edition, with folders named
-  `copy content to C Program Files 86/TropeTrainer6/` and
-  `copy content to C ProgramData/Kinnor Software/`, plus a `Fonts and Registy/` folder. Its program
-  reports version **6.0.428.1**, a later build than the retail CD.
-- **How the files were taken:** extracted straight from the zip, from
-  `copy content to C ProgramData/Kinnor Software/Trope Trainer/Encodings/` and
-  `copy content to C Program Files 86/TropeTrainer6/Help-TT6/`. They are byte-identical to the zip
-  entries.
-
-### How the two releases differ
-
-Both releases have the same set of XML files and the same melody styles under the same names. 6.0.428 is
-a small data update. The per-file differences are in the last column of the file table above. For the
-melodies, two of the 79 styles changed: one pitch setting in Sephardic - Moroccan - Casablanca, and a much
-larger set of context-specific notes in the Esther "Binder - JTS with Jacobson extras" style.
-
 ## Melody styles
 
 Each `<TROPEDEF>` element is one melody style. Its attributes give the name shown in the program's melody
@@ -198,3 +111,90 @@ the program shows (for example `Ashkenazic - Binder`).
 | style | tradition | used for | key | description (from the file) | 6.0.428 vs 6.0.422 |
 |---|---|---|---|---|---|
 | Syrian | Sephardic | Tehillim (Psalms) | E MINOR | The standard melody of Spanish-Portuguese synagogues. | same |
+
+## Files
+
+Each release folder mirrors the original layout: `Encodings/` is
+`C:\ProgramData\Kinnor Software\Trope Trainer\Encodings\`, and `Help-TT6/` is the `Help-TT6` folder
+inside the program directory.
+
+| file | 6.0.422 bytes | 6.0.428 bytes | what it is | 6.0.428 vs 6.0.422 |
+|---|---:|---:|---|---|
+| `Encodings/tropedef.xml` | 1,779,506 | 1,779,521 | Melody definitions for Torah, Haftarah, High Holidays and the blessings: 67 `<TROPEDEF>` styles | one line differs (Sephardic - Moroccan - Casablanca, see Melody styles above) |
+| `Encodings/tropedef megillot.xml` | 434,294 | 476,943 | Melody definitions for the Megillot (Esther, Eichah, Ruth / Koheles / Shir Hashirim): 11 styles | one style extended (Esther Binder - JTS with Jacobson extras, see Melody styles above) |
+| `Encodings/tropedef Tehillim.xml` | 19,861 | 19,861 | Melody definition for Tehillim (Psalms): 1 style | identical |
+| `Encodings/tropenames3.xml` | 60,749 | 60,749 | Names of each trope mark in each naming tradition (Latin and Hebrew); the `ENCODING` attribute of a melody picks one of these traditions | identical |
+| `Encodings/sedrot.xml` | 233,463 | 233,760 | The reading catalogue: 95 `<READING>`s (parashot, holidays, megillot, demos) with their Torah options, aliyah verse ranges, triennial cycles, maftir and haftarah options | 3 changes: a Sephardic Vayishlach haftarah range (HOS11:7-12:14 → 12:12), a renamed Shabbat Chanukah + Rosh Chodesh haftarah, and Ha'azinu triennial Maftir options added |
+| `Encodings/custom sedrot.xml` | 36 | 129 | User-defined custom readings. The 6.0.422 file is the empty list the installer ships (dated 2016-05-05). The 6.0.428 file holds one custom reading ("schma", DEU6:4-7:1) left by whoever made that archive | differs (see left) |
+| `Encodings/training.xml` | 34,310 | 34,487 | The Tutor's lesson and flashcard index (points at lesson RTF/TXT files, which are not XML and not included) | a flashcard set renamed "... - Ashkenazim" and a "Trope Chart (Sephardi tradition)" set added |
+| `Help-TT6/uhindex.xml` | 3,239 | 3,239 | Help system keyword index (topic → help page) | identical |
+| `Help-TT6/uhtoc.xml` | 3,350 | 3,346 | Help system table of contents | two help-page file names changed (`%20` → `_`) |
+
+SHA-256:
+
+```
+07514558580a9bf511fdc64fbb9d9a5c25c6fc9b58b77f457ed3775ea606ded4  6.0.422/Encodings/custom sedrot.xml
+89d0b8197d62940b5bc8dcecda13dcb8e2a02b23631dbbce8b02279ba57fd56c  6.0.422/Encodings/sedrot.xml
+ac63efd250837a4ba922eacd57760e85019ecd81e74083ebed4cbc8317f42805  6.0.422/Encodings/training.xml
+96b7bad0432fca5c7fdd5921ed84925d0c69ed34fbdaf32dd38eb1fe1b959f20  6.0.422/Encodings/tropedef Tehillim.xml
+a40a055062e76148370aa89aa019fef972ed6ea53f0a069dfda56a50913f8d2e  6.0.422/Encodings/tropedef megillot.xml
+1952c2dd15c5dd93625022f78e6094027fe87c7b8e3b8a47b0bd71bcf3262c0b  6.0.422/Encodings/tropedef.xml
+2add39227339e5dfc6ccc21aaffcd1609be7f00bfa2a56f1804f58b6a91e21ab  6.0.422/Encodings/tropenames3.xml
+ead333a00ca0e368391dad178fdf833cbc10a3cabd177c16fd40706331a4dbad  6.0.422/Help-TT6/uhindex.xml
+6302e347b420dc039b6b0cfe3b14b43d51423bdc82e3083c63f28e7d0b58e270  6.0.422/Help-TT6/uhtoc.xml
+ad86c6ad40436a911d112d99cb58f7638c89f16972141470c9629130c18e575a  6.0.428/Encodings/custom sedrot.xml
+e530af251b44df0d865c10113de904457205a3a4623def6ff5149a69b7c73420  6.0.428/Encodings/sedrot.xml
+764540efe2e2cc5bdea8d844ceda6d939b9d8d2a80bcfc31c34e26afd1f926b6  6.0.428/Encodings/training.xml
+96b7bad0432fca5c7fdd5921ed84925d0c69ed34fbdaf32dd38eb1fe1b959f20  6.0.428/Encodings/tropedef Tehillim.xml
+d73f9d37f8d559edfe0bb7cb2b1f459c9bbff8dd83011e96d072f3e6eb337ed8  6.0.428/Encodings/tropedef megillot.xml
+29e4a96e4d7870772e7711b6b176d25e154a977069d8043b9a8599a533861e2f  6.0.428/Encodings/tropedef.xml
+2add39227339e5dfc6ccc21aaffcd1609be7f00bfa2a56f1804f58b6a91e21ab  6.0.428/Encodings/tropenames3.xml
+ead333a00ca0e368391dad178fdf833cbc10a3cabd177c16fd40706331a4dbad  6.0.428/Help-TT6/uhindex.xml
+61d1b1b4e8d021c83844db948602af1224289bae101e722949a780cd118c624d  6.0.428/Help-TT6/uhtoc.xml
+```
+
+## The original sources
+
+**The product.** TropeTrainer is a Hebrew cantillation trainer for Windows and Mac by Kinnor Software,
+Inc. It shows the Torah, Haftarah, Megillot and Psalms text with trope marks and chants it in a chosen
+melody tradition through a built-in DECtalk voice. Version 6 is a REALbasic/Xojo program. Kinnor Software
+has gone out of business and its servers are offline. TropeTrainer 6 was sold in tiers (Standard,
+Deluxe, and add-ons such as Tehillim). This repository has one copy of each build: a Standard 6.0.422 and a
+Deluxe 6.0.428.
+
+### 6.0.422: retail Standard CD
+
+- **Internet Archive item:** <https://archive.org/details/tropetrainer-6.0-standard-r423-cdr>.
+  A preserved TropeTrainer 6.0 Standard CD-R (a Toast HFS+/ISO 9660 hybrid). It holds the Windows
+  installer `TropeTrainerWinSetup.422.exe` and the Mac installer `TTMacSetup.0422.dmg`, both dated
+  2017-12-11. The item name says "r423", but the Windows program it installs reports version
+  **6.0.422.1**.
+- **Disc image:** 82,913,280 bytes, md5 `a7e7b8222f8fb260f94195abe88396a1`, sha256
+  `8cd841386474037ed07661c2161ab8d9412fb8e2a7b1d5b73df079e1eccc4296`.
+- **Installer:** `TropeTrainerWinSetup.422.exe`, 56,113,304 bytes, md5 `924cb404bdd4542ff779668ee731b4e3`,
+  sha256 `4a2dabc25e588293e1e2423a4f55a90e0246ba9e479e5d6cd88f3bf6286a4bd4`.
+- **How the files were taken:** the Windows installer was run under Wine, and the files were copied from
+  the folders it created: `C:\ProgramData\Kinnor Software\Trope Trainer\Encodings\` and
+  `C:\Program Files\Kinnor Software\TropeTrainer6\Help-TT6\`. They still carry the installer's
+  2016–2017 timestamps, so the program had not changed them.
+
+### 6.0.428: Deluxe program folder (zip)
+
+- **Internet Archive item:** <https://archive.org/details/trope-trainer-6>, file `TropeTrainer6.zip`
+  (107,822,672 bytes, md5 `3c75a296c0e010eb2b26de1c289ebdc8`, sha256
+  `2b4c6d0b019aaaf21e1ce9a04cf188a2981d20a5419de87af4c8068b5f9fbfdf`).
+  This is not an installer. It is a copy of an already-installed Deluxe edition, with folders named
+  `copy content to C Program Files 86/TropeTrainer6/` and
+  `copy content to C ProgramData/Kinnor Software/`, plus a `Fonts and Registy/` folder. Its program
+  reports version **6.0.428.1**, a later build than the retail CD.
+- **How the files were taken:** extracted straight from the zip, from
+  `copy content to C ProgramData/Kinnor Software/Trope Trainer/Encodings/` and
+  `copy content to C Program Files 86/TropeTrainer6/Help-TT6/`. They are byte-identical to the zip
+  entries.
+
+### How the two releases differ
+
+Both releases have the same set of XML files and the same melody styles under the same names. 6.0.428 is
+a small data update. The per-file differences are in the last column of the file table above. For the
+melodies, two of the 79 styles changed: one pitch setting in Sephardic - Moroccan - Casablanca, and a much
+larger set of context-specific notes in the Esther "Binder - JTS with Jacobson extras" style.
